@@ -1,0 +1,15 @@
+=== COPY & PASTE THIS PROMPT WITH ANY CHAPTER PDF ===
+
+Go through every page of the attached PDF and extract all class questions, illustrations, Rapid Fire rounds, and PYQs into a single valid JSON file strictly following the schema below.
+
+RULES:
+1. Output ONLY valid JSON.
+2. Set "subject" strictly to one of: "Physics", "Chemistry", or "Mathematics".
+3. Group questions by subtopic in the order taught in the PDF.
+4. For EACH subtopic, generate 2 BASIC concept-clearing questions FIRST ("kind": "basic", "difficulty": "EASY"), followed by all teacher class questions / PYQs ("kind": "exam").
+5. Use KaTeX-compatible LaTeX ($...$ for inline, $$...$$ for display). Escape backslashes in JSON strings (e.g., "\\frac{1}{2}").
+6. DIAGRAMS (Physics / Chemistry / Circuits):
+   - Add an optional "diagram" string field to any diagram-based question.
+   - For Physics/Chemistry figures (pulleys, inclines, rays, organic rings, energy graphs): put clean dark-mode inline "<svg viewBox='...'>...</svg>" using light strokes (#e4e4e7, #60a5fa, #34d399, #f59e0b) and transparent background.
+   - For Circuits & Geometry: you may ALSO use CircuiTikZ ("\\begin{circuitikz}...\\end{circuitikz}") or TikZ ("\\begin{tikzpicture}...\\end{tikzpicture}") with standard commands: \\draw (x1,y1) to[R|C|L|battery|V|short|ammeter|voltmeter|diode|switch, l=$label$] (x2,y2); \\draw[->] (x1,y1) -- (x2,y2); \\draw (x,y) circle (r); \\node at (x,y) {$label$};
+7. Every question MUST have 4 options, 0-based "correct" (0=A..3=D), "hint", and step-by-step "solution".

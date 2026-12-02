@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1",
+  "id": "physics-current-electricity-01",
+  "subject": "Physics",
+  "chapter": "Current Electricity",
+  "title": "Current Electricity — Circuit & Diagram CBT",
+  "description": "Supports KaTeX LaTeX, inline SVG diagrams, TikZ, and CircuiTikZ.",
+  "timeLimitMin": 45,
+  "markingScheme": {
+    "correct": 4,
+    "wrong": -1,
+    "unattempted": 0
+  },
+  "subtopics": [
+    {
+      "id": 1,
+      "title": "1. Series & Parallel Circuits",
+      "meta": "Pages 1–10"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "subtopicId": 1,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2",
+      "examTag": "CircuiTikZ Diagram Example",
+      "question": "Find the current $I$ supplied by the $12\\,\\text{V}$ battery in the circuit shown below.",
+      "diagram": "\\begin{circuitikz}\n\\draw (0,0) to[battery, l=$12\\text{V}$] (0,3) to[R, l=$4\\Omega$] (4,3) to[R, l=$2\\Omega$] (4,0) to[short] (0,0);\n\\end{circuitikz}",
+      "options": [
+        "$2\\,\\text{A}$",
+        "$3\\,\\text{A}$",
+        "$4\\,\\text{A}$",
+        "$6\\,\\text{A}$"
+      ],
+      "correct": 0,
+      "hint": "The two resistors are in series: $R_{\\text{eq}} = R_1 + R_2$.",
+      "solution": "$$R_{\\text{eq}} = 4 + 2 = 6\\,\\Omega \\implies I = \\frac{V}{R_{\\text{eq}}} = \\frac{12}{6} = 2\\,\\text{A}.$$"
+    },
+    {
+      "id": 2,
+      "subtopicId": 1,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2",
+      "examTag": "Inline SVG Diagram Example",
+      "question": "In the organic structure shown below, identify the IUPAC name of the compound.",
+      "diagram": "<svg viewBox='0 0 220 120' xmlns='http://www.w3.org/2000/svg'><polygon points='70,30 105,50 105,90 70,110 35,90 35,50' fill='none' stroke='#e4e4e7' stroke-width='2'/><circle cx='70' cy='70' r='22' fill='none' stroke='#60a5fa' stroke-width='1.5' stroke-dasharray='4 3'/><line x1='105' y1='50' x2='140' y2='30' stroke='#e4e4e7' stroke-width='2'/><text x='145' y='35' fill='#34d399' font-size='14' font-family='monospace'>OH</text></svg>",
+      "options": [
+        "Phenol",
+        "Benzyl alcohol",
+        "Cyclohexanol",
+        "Anisole"
+      ],
+      "correct": 0,
+      "hint": "An $-\\text{OH}$ group directly attached to a benzene ring.",
+      "solution": "A hydroxyl group ($-\\text{OH}$) directly bonded to an aromatic benzene ring is **Phenol**."
+    }
+  ]
+}

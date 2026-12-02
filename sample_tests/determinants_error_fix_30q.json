@@ -1,0 +1,589 @@
+{
+  "schemaVersion": "1.0",
+  "id": "maths-determinants-error-fix-30q",
+  "subject": "Mathematics",
+  "chapter": "Determinants",
+  "title": "Determinants — 30Q Targeted Error-Fix Drill",
+  "description": "6 focused recovery modules (2 basic + 3 JEE drills each) for Triangle Area, Twin-Ratio, GIF, Vieta-Circulant, Identity Plug-In, and Factorial/Bounds.",
+  "timeLimitMin": 45,
+  "markingScheme": {
+    "correct": 4,
+    "wrong": -1,
+    "unattempted": 0
+  },
+  "createdAt": "2026-12-02",
+  "subtopics": [
+    {
+      "id": 1,
+      "title": "1. Area of Triangle (1/2 & Mod Trap)",
+      "meta": "Fixes Q14"
+    },
+    {
+      "id": 2,
+      "title": "2. Twin-Ratio Zero Determinant",
+      "meta": "Fixes Q37"
+    },
+    {
+      "id": 3,
+      "title": "3. Greatest Integer Function (GIF)",
+      "meta": "Fixes Q39"
+    },
+    {
+      "id": 4,
+      "title": "4. Circulant + Vieta + Cofactor",
+      "meta": "Fixes Q43"
+    },
+    {
+      "id": 5,
+      "title": "5. Identity Plug-In & Trig Symmetric",
+      "meta": "Fixes Q44"
+    },
+    {
+      "id": 6,
+      "title": "6. Factorial Det & Max/Min Bounds",
+      "meta": "Fixes Q45 & Q46"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "subtopicId": 1,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q14",
+      "examTag": "Doubt Clearer • Don't Drop 1/2",
+      "question": "Find the area of the triangle with vertices $A(0, 0)$, $B(6, 0)$, and $C(0, 5)$ using the determinant formula.",
+      "options": [
+        "$30\\text{ sq. units}$",
+        "$15\\text{ sq. units}$",
+        "$11\\text{ sq. units}$",
+        "$7.5\\text{ sq. units}$"
+      ],
+      "correct": 1,
+      "hint": "$\\text{Area} = \\left|\\dfrac{1}{2}\\begin{vmatrix} x_1 & y_1 & 1 \\\\ x_2 & y_2 & 1 \\\\ x_3 & y_3 & 1 \\end{vmatrix}\\right|$. Never forget to divide the determinant by $2$!",
+      "solution": "$$\\Delta = \\begin{vmatrix} 0 & 0 & 1 \\\\ 6 & 0 & 1 \\\\ 0 & 5 & 1 \\end{vmatrix} = 1(30 - 0) = 30 \\implies \\text{Area} = \\left|\\frac{1}{2}(30)\\right| = 15\\text{ sq. units}.$$"
+    },
+    {
+      "id": 2,
+      "subtopicId": 1,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q14",
+      "examTag": "Doubt Clearer • Negative Determinant → Modulus",
+      "question": "Evaluate the area of the triangle formed by $A(1, 1)$, $B(1, 5)$, and $C(4, 1)$.",
+      "options": [
+        "$12\\text{ sq. units}$",
+        "$-6\\text{ sq. units}$",
+        "$6\\text{ sq. units}$",
+        "$8\\text{ sq. units}$"
+      ],
+      "correct": 2,
+      "hint": "If the determinant comes out negative, take its absolute value and multiply by $\\frac{1}{2}$.",
+      "solution": "$$\\text{Area} = \\left|\\frac{1}{2}\\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 5 & 1 \\\\ 4 & 1 & 1 \\end{vmatrix}\\right| = \\left|\\frac{1}{2}\\big[1(5-1) - 1(1-4) + 1(1-20)\\big]\\right| = \\left|\\frac{4 + 3 - 19}{2}\\right| = \\left|\\frac{-12}{2}\\right| = 6\\text{ sq. units}.$$"
+    },
+    {
+      "id": 3,
+      "subtopicId": 1,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q14",
+      "examTag": "Speed Check • Signed Coordinates",
+      "question": "The area of the triangle with vertices $A(-2, 4)$, $B(2, -6)$, and $C(5, 4)$ is:",
+      "options": [
+        "$70\\text{ sq. units}$",
+        "$35\\text{ sq. units}$",
+        "$30\\text{ sq. units}$",
+        "$42\\text{ sq. units}$"
+      ],
+      "correct": 1,
+      "hint": "Apply $R_3 \\to R_3 - R_1$ to create two zeroes in the third row before expanding!",
+      "solution": "Applying $R_3 \\to R_3 - R_1$: $$\\text{Area} = \\left|\\frac{1}{2}\\begin{vmatrix} -2 & 4 & 1 \\\\ 2 & -6 & 1 \\\\ 7 & 0 & 0 \\end{vmatrix}\\right| = \\left|\\frac{1}{2}\\cdot 7(4 - (-6))\\right| = \\frac{70}{2} = 35\\text{ sq. units}.$$"
+    },
+    {
+      "id": 4,
+      "subtopicId": 1,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q14",
+      "examTag": "Modulus Trap • Two Values of k",
+      "question": "If the area of the triangle with vertices $(k, 0)$, $(4, 0)$, and $(0, 2)$ is $4$ square units, then the possible values of $k$ are:",
+      "options": [
+        "$k = 0$ only",
+        "$k = 8$ only",
+        "$k = 0$ or $k = 8$",
+        "$k = 2$ or $k = 6$"
+      ],
+      "correct": 2,
+      "hint": "Set $\\left|\\frac{1}{2}\\Delta\\right| = 4 \\implies \\Delta = \\pm 8$.",
+      "solution": "$$\\left|\\frac{1}{2}\\begin{vmatrix} k & 0 & 1 \\\\ 4 & 0 & 1 \\\\ 0 & 2 & 1 \\end{vmatrix}\\right| = 4 \\implies \\left|\\frac{1}{2}\\big[-2(k - 4)\\big]\\right| = 4 \\implies |4 - k| = 4 \\implies k = 0 \\text{ or } k = 8.$$"
+    },
+    {
+      "id": 5,
+      "subtopicId": 1,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q14",
+      "examTag": "Symbolic Area • Property Shortcut",
+      "question": "The area of the triangle formed by the points $(a, b+c)$, $(b, c+a)$, and $(c, a+b)$ is:",
+      "options": [
+        "$\\dfrac{1}{2}(a+b+c)^2$",
+        "$(a-b)(b-c)(c-a)$",
+        "$0$",
+        "$\\dfrac{1}{2}(a^2+b^2+c^2)$"
+      ],
+      "correct": 2,
+      "hint": "Apply $C_1 \\to C_1 + C_2$ inside the area determinant.",
+      "solution": "$$\\text{Area} = \\left|\\frac{1}{2}\\begin{vmatrix} a & b+c & 1 \\\\ b & c+a & 1 \\\\ c & a+b & 1 \\end{vmatrix}\\right| \\xrightarrow{C_1 \\to C_1 + C_2} \\left|\\frac{1}{2}\\begin{vmatrix} a+b+c & b+c & 1 \\\\ a+b+c & c+a & 1 \\\\ a+b+c & a+b & 1 \\end{vmatrix}\\right| = 0$$ because $C_1$ is proportional to $C_3$ (the three points are collinear)."
+    },
+    {
+      "id": 6,
+      "subtopicId": 2,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q37",
+      "examTag": "Doubt Clearer • The +1 Conversion",
+      "question": "If $p \\neq a$ and $\\dfrac{a}{p - a} = k$, then $\\dfrac{p}{p - a}$ is equal to:",
+      "options": [
+        "$k - 1$",
+        "$k + 1$",
+        "$1 - k$",
+        "$-k$"
+      ],
+      "correct": 1,
+      "hint": "Write $p = (p - a) + a$ and split the fraction.",
+      "solution": "$$\\frac{p}{p - a} = \\frac{(p - a) + a}{p - a} = 1 + \\frac{a}{p - a} = k + 1.$$ This exact $+1$ shift explains why switching an off-diagonal numerator ($a$) to its diagonal partner ($p$) adds $+1$ to the sum!"
+    },
+    {
+      "id": 7,
+      "subtopicId": 2,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q37",
+      "examTag": "Doubt Clearer • Base Identity (1 Diagonal Numerator)",
+      "question": "If $p \\neq a,\\; q \\neq b,\\; r \\neq c$ and $\\begin{vmatrix} p & b & c \\\\ a & q & c \\\\ a & b & r \\end{vmatrix} = 0$, then the value of $\\dfrac{a}{p-a} + \\dfrac{b}{q-b} + \\dfrac{r}{r-c}$ is:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$2$",
+        "$-1$"
+      ],
+      "correct": 0,
+      "hint": "Apply $R_1 \\to R_1 - R_2$, $R_2 \\to R_2 - R_3$, expand, and divide by $(p-a)(q-b)(r-c)$. Notice there is ONLY ONE diagonal numerator ($r$).",
+      "solution": "Applying $R_1 \\to R_1 - R_2$ and $R_2 \\to R_2 - R_3$: $$\\begin{vmatrix} p-a & b-q & 0 \\\\ 0 & q-b & c-r \\\\ a & b & r \\end{vmatrix} = 0 \\implies r(p-a)(q-b) + b(p-a)(r-c) + a(q-b)(r-c) = 0$$ Dividing by $(p-a)(q-b)(r-c)$ gives directly: $$\\frac{a}{p-a} + \\frac{b}{q-b} + \\frac{r}{r-c} = 0.$$"
+    },
+    {
+      "id": 8,
+      "subtopicId": 2,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q37",
+      "examTag": "Trap Check • 2 Diagonal Numerators",
+      "question": "If $p \\neq a,\\; q \\neq b,\\; r \\neq c$ and $\\begin{vmatrix} p & b & c \\\\ a & q & c \\\\ a & b & r \\end{vmatrix} = 0$, then the value of $\\dfrac{p}{p-a} + \\dfrac{q}{q-b} + \\dfrac{c}{r-c}$ is:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$2$",
+        "$-1$"
+      ],
+      "correct": 1,
+      "hint": "Count diagonal numerators! Base identity (1 diagonal) $= 0$. Here there are 2 diagonal numerators ($p, q$) and 1 off-diagonal ($c$).",
+      "solution": "Start from $\\frac{a}{p-a} + \\frac{b}{q-b} + \\frac{r}{r-c} = 0$. Replace $\\frac{a}{p-a} = \\frac{p}{p-a} - 1$, $\\frac{b}{q-b} = \\frac{q}{q-b} - 1$, and $\\frac{r}{r-c} = \\frac{c}{r-c} + 1$: $$\\left(\\frac{p}{p-a} - 1\\right) + \\left(\\frac{q}{q-b} - 1\\right) + \\left(\\frac{c}{r-c} + 1\\right) = 0 \\implies \\frac{p}{p-a} + \\frac{q}{q-b} + \\frac{c}{r-c} = 1.$$"
+    },
+    {
+      "id": 9,
+      "subtopicId": 2,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q37",
+      "examTag": "Trap Check • 0 Diagonal Numerators",
+      "question": "If $p \\neq a,\\; q \\neq b,\\; r \\neq c$ and $\\begin{vmatrix} p & b & c \\\\ a & q & c \\\\ a & b & r \\end{vmatrix} = 0$, then the value of $\\dfrac{a}{p-a} + \\dfrac{b}{q-b} + \\dfrac{c}{r-c}$ is:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$2$",
+        "$-1$"
+      ],
+      "correct": 3,
+      "hint": "Here there are 0 diagonal numerators! Subtract $1$ from the 1-diagonal base identity.",
+      "solution": "From the base identity $\\frac{a}{p-a} + \\frac{b}{q-b} + \\frac{r}{r-c} = 0$, substitute $\\frac{r}{r-c} = \\frac{c}{r-c} + 1$: $$\\frac{a}{p-a} + \\frac{b}{q-b} + \\frac{c}{r-c} + 1 = 0 \\implies \\frac{a}{p-a} + \\frac{b}{q-b} + \\frac{c}{r-c} = -1.$$ <strong>Master Rule:</strong> (Number of diagonal numerators) $- 1$!"
+    },
+    {
+      "id": 10,
+      "subtopicId": 2,
+      "kind": "exam",
+      "difficulty": "HARD",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q37",
+      "examTag": "Disguised Form • Classic JEE PYQ",
+      "question": "If $a, b, c$ are non-zero real numbers such that $\\begin{vmatrix} 1+a & 1 & 1 \\\\ 1 & 1+b & 1 \\\\ 1 & 1 & 1+c \\end{vmatrix} = 0$, then the value of $\\dfrac{1}{a} + \\dfrac{1}{b} + \\dfrac{1}{c}$ is:",
+      "options": [
+        "$0$",
+        "$1$",
+        "$-1$",
+        "$2$"
+      ],
+      "correct": 2,
+      "hint": "Compare with $\\begin{vmatrix} p & x & y \\\\ x & q & y \\\\ x & y & r \\end{vmatrix} = 0$ where off-diagonals are $1,1,1$ and diagonals are $1+a, 1+b, 1+c$ — so $p-1 = a$, etc.!",
+      "solution": "Take $a, b, c$ common from $R_1, R_2, R_3$ (or apply the 0-diagonal rule directly): $$abc\\begin{vmatrix} \\frac{1}{a}+1 & \\frac{1}{a} & \\frac{1}{a} \\\\ \\frac{1}{b} & \\frac{1}{b}+1 & \\frac{1}{b} \\\\ \\frac{1}{c} & \\frac{1}{c} & \\frac{1}{c}+1 \\end{vmatrix} = abc\\left(1 + \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right) = 0 \\implies \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = -1.$$"
+    },
+    {
+      "id": 11,
+      "subtopicId": 3,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q39",
+      "examTag": "Doubt Clearer • GIF Integer Shift",
+      "question": "If $[t]$ denotes the greatest integer $\\le t$, which statement is ALWAYS true for every real $x$ and integer $I$?",
+      "options": [
+        "$[x + I] = [x] + I$, and $[x] = 5 \\iff x \\in [5, 6)$",
+        "$[x + I] = [x] + I$, and $[x] = 5 \\iff x \\in (5, 6]$",
+        "$[x + I] = [x] + I - 1$, and $[x] = 5 \\iff x \\in [5, 6)$",
+        "$[2x] = 2[x]$ for all real $x$"
+      ],
+      "correct": 0,
+      "hint": "Adding an integer $I$ shifts the floor by exactly $I$, and $[x] = n$ means $n \\le x < n + 1$.",
+      "solution": "For any integer $I$, $[x + I] = [x] + I$. Also, $[x] = 5 \\iff 5 \\le x < 6 \\iff x \\in [5, 6)$. (Note: $[2x] \\neq 2[x]$ in general; e.g., for $x = 0.6$, $[1.2] = 1 \\neq 0$.)"
+    },
+    {
+      "id": 12,
+      "subtopicId": 3,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q39",
+      "examTag": "Doubt Clearer • 2x2 GIF Elimination",
+      "question": "For any real number $x$, the value of the determinant $\\begin{vmatrix} [x] & [x+1] \\\\ [x+2] & [x+3] \\end{vmatrix}$ is:",
+      "options": [
+        "$0$",
+        "$-2$",
+        "$2$",
+        "$[x] - 2$"
+      ],
+      "correct": 1,
+      "hint": "Replace $[x]$ with $k$, so $[x+1]=k+1$, etc., then apply $R_2 \\to R_2 - R_1$.",
+      "solution": "Let $k = [x]$: $$\\begin{vmatrix} k & k+1 \\\\ k+2 & k+3 \\end{vmatrix} \\xrightarrow{R_2 \\to R_2 - R_1} \\begin{vmatrix} k & k+1 \\\\ 2 & 2 \\end{vmatrix} = 2k - 2(k+1) = -2.$$"
+    },
+    {
+      "id": 13,
+      "subtopicId": 3,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q39",
+      "examTag": "Exact Q39 Clone • Row Subtraction",
+      "question": "If $\\begin{vmatrix} [x+1] & [x+2] & [x+3] \\\\ [x] & [x+3] & [x+4] \\\\ [x] & [x+2] & [x+5] \\end{vmatrix} = 39$, where $[t]$ is the greatest integer function, then $x$ belongs to:",
+      "options": [
+        "$[7, 8)$",
+        "$[8, 9)$",
+        "$[9, 10)$",
+        "$[6, 7)$"
+      ],
+      "correct": 1,
+      "hint": "Write $k = [x]$, then apply $R_1 \\to R_1 - R_3$ and $R_2 \\to R_2 - R_3$ to kill $k$ in the first two rows.",
+      "solution": "Put $k = [x]$ and apply $R_1 \\to R_1 - R_3$, $R_2 \\to R_2 - R_3$: $$\\begin{vmatrix} 1 & 0 & -2 \\\\ 0 & 1 & -1 \\\\ k & k+2 & k+5 \\end{vmatrix} = 39$$ Expanding along $R_1$: $$1\\big((k+5) + (k+2)\\big) - 2(-k) = 39 \\implies 4k + 7 = 39 \\implies k = 8.$$ Hence $[x] = 8 \\implies x \\in [8, 9)$."
+    },
+    {
+      "id": 14,
+      "subtopicId": 3,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q39",
+      "examTag": "Diagonal Shift GIF Determinant",
+      "question": "If $\\begin{vmatrix} [x+1] & [x] & [x] \\\\ [x] & [x+2] & [x] \\\\ [x] & [x] & [x+3] \\end{vmatrix} = 50$, where $[t]$ denotes the greatest integer $\\le t$, then $x$ lies in:",
+      "options": [
+        "$[3, 4)$",
+        "$[4, 5)$",
+        "$[5, 6)$",
+        "$[6, 7)$"
+      ],
+      "correct": 1,
+      "hint": "Set $k = [x]$ and apply $R_1 \\to R_1 - R_3$ and $R_2 \\to R_2 - R_3$.",
+      "solution": "Let $k = [x]$. Applying $R_1 \\to R_1 - R_3$ and $R_2 \\to R_2 - R_3$: $$\\begin{vmatrix} 1 & 0 & -3 \\\\ 0 & 2 & -3 \\\\ k & k & k+3 \\end{vmatrix} = 50 \\implies 1(2k+6+3k) - 3(-2k) = 50$$ $$\\implies 11k + 6 = 50 \\implies k = 4 \\implies x \\in [4, 5).$$"
+    },
+    {
+      "id": 15,
+      "subtopicId": 3,
+      "kind": "exam",
+      "difficulty": "HARD",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q39",
+      "examTag": "Multi-Variable GIF Determinant",
+      "question": "If $x \\in [1, 2)$, $y \\in [2, 3)$, and $z \\in [3, 4)$, then the value of $\\begin{vmatrix} [x]+1 & [y] & [z] \\\\ [x] & [y]+1 & [z] \\\\ [x] & [y] & [z]+1 \\end{vmatrix}$ is:",
+      "options": [
+        "$6$",
+        "$7$",
+        "$8$",
+        "$1$"
+      ],
+      "correct": 1,
+      "hint": "First substitute the exact integer values $[x]=1, [y]=2, [z]=3$, then subtract $R_3$ from $R_1$ and $R_2$.",
+      "solution": "Here $[x]=1$, $[y]=2$, $[z]=3$: $$\\begin{vmatrix} 2 & 2 & 3 \\\\ 1 & 3 & 3 \\\\ 1 & 2 & 4 \\end{vmatrix} \\xrightarrow{\\substack{R_1 \\to R_1-R_3 \\\\ R_2 \\to R_2-R_3}} \\begin{vmatrix} 1 & 0 & -1 \\\\ 0 & 1 & -1 \\\\ 1 & 2 & 4 \\end{vmatrix} = 1(4+2) - 1(-1) = 7.$$ (Shortcut: $\\det = 1 + [x] + [y] + [z] = 1+1+2+3 = 7$.)"
+    },
+    {
+      "id": 16,
+      "subtopicId": 4,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q43",
+      "examTag": "Doubt Clearer • Vieta's Formulas for Cubics",
+      "question": "If $a, b, c$ are the roots of $x^3 - 5x^2 + 6x - 1 = 0$, then the values of $(a+b+c,\\; ab+bc+ca,\\; a^2+b^2+c^2)$ are respectively:",
+      "options": [
+        "$(5,\\; 6,\\; 13)$",
+        "$(-5,\\; 6,\\; 13)$",
+        "$(5,\\; -6,\\; 37)$",
+        "$(5,\\; 6,\\; 19)$"
+      ],
+      "correct": 0,
+      "hint": "For $x^3 + Ax^2 + Bx + C = 0$: $\\sum a = -A$, $\\sum ab = B$, and $\\sum a^2 = (\\sum a)^2 - 2\\sum ab$.",
+      "solution": "$$a+b+c = 5, \\qquad ab+bc+ca = 6$$ $$a^2+b^2+c^2 = (a+b+c)^2 - 2(ab+bc+ca) = 25 - 12 = 13.$$"
+    },
+    {
+      "id": 17,
+      "subtopicId": 4,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q43",
+      "examTag": "Doubt Clearer • Recognizing Cofactor of Circulant",
+      "question": "If $\\Delta = \\begin{vmatrix} a & b & c \\\\ b & c & a \\\\ c & a & b \\end{vmatrix} = -3$, then the value of $\\begin{vmatrix} bc-a^2 & ac-b^2 & ab-c^2 \\\\ ac-b^2 & ab-c^2 & bc-a^2 \\\\ ab-c^2 & bc-a^2 & ac-b^2 \\end{vmatrix}$ is:",
+      "options": [
+        "$-3$",
+        "$-9$",
+        "$9$",
+        "$-27$"
+      ],
+      "correct": 2,
+      "hint": "Check the $(1,1)$ cofactor of $\\Delta$: $C_{11} = bc - a^2$! The second determinant is $\\Delta_c = \\Delta^{3-1}$.",
+      "solution": "Every entry of the second determinant is the exact cofactor of the corresponding entry in the circulant determinant $\\Delta$ (note $C_{11} = bc-a^2$, $C_{12} = -(b^2-ac) = ac-b^2$, $C_{13} = ab-c^2$). Thus: $$\\Delta_c = \\Delta^{3-1} = (-3)^2 = 9.$$"
+    },
+    {
+      "id": 18,
+      "subtopicId": 4,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q43",
+      "examTag": "Circulant + Cubic Roots",
+      "question": "If $a, b, c$ are the roots of the cubic $x^3 - 3x^2 + 2x - 5 = 0$, then the value of $\\begin{vmatrix} a & b & c \\\\ b & c & a \\\\ c & a & b \\end{vmatrix}$ is:",
+      "options": [
+        "$9$",
+        "$-9$",
+        "$-21$",
+        "$15$"
+      ],
+      "correct": 1,
+      "hint": "Use $\\Delta = -(a+b+c)\\big[(a+b+c)^2 - 3(ab+bc+ca)\\big]$.",
+      "solution": "From Vieta's formulas: $S_1 = a+b+c = 3$ and $S_2 = ab+bc+ca = 2$. Then $a^2+b^2+c^2 = 3^2 - 2(2) = 5$. $$\\Delta = -S_1\\big[(a^2+b^2+c^2) - S_2\\big] = -(3)(5 - 2) = -9.$$"
+    },
+    {
+      "id": 19,
+      "subtopicId": 4,
+      "kind": "exam",
+      "difficulty": "EASY",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q43",
+      "examTag": "Instant Zero Sight-Recognition",
+      "question": "If $a, b, c$ are the roots of $x^3 - 7x + 6 = 0$, then the value of $\\begin{vmatrix} a & b & c \\\\ b & c & a \\\\ c & a & b \\end{vmatrix}$ is:",
+      "options": [
+        "$0$",
+        "$18$",
+        "$-18$",
+        "$42$"
+      ],
+      "correct": 0,
+      "hint": "What is the coefficient of $x^2$ in $x^3 - 7x + 6 = 0$?",
+      "solution": "Since the $x^2$ term is absent, $a + b + c = 0$. Since the circulant determinant has $(a+b+c)$ as a factor, its value is immediately <strong>$0$</strong>!"
+    },
+    {
+      "id": 20,
+      "subtopicId": 4,
+      "kind": "exam",
+      "difficulty": "HARD",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q43",
+      "examTag": "Full Q43 Boss Clone • Cubic + Cofactor",
+      "question": "If $a, b, c$ are the roots of $x^3 - 2x^2 + 3x - 4 = 0$, then the value of $\\begin{vmatrix} bc-a^2 & ac-b^2 & ab-c^2 \\\\ ac-b^2 & ab-c^2 & bc-a^2 \\\\ ab-c^2 & bc-a^2 & ac-b^2 \\end{vmatrix}$ is:",
+      "options": [
+        "$10$",
+        "$25$",
+        "$100$",
+        "$64$"
+      ],
+      "correct": 2,
+      "hint": "First compute the circulant $\\Delta$ using $S_1 = 2, S_2 = 3$, then square it ($\\Delta_c = \\Delta^2$).",
+      "solution": "$S_1 = 2$, $S_2 = 3 \\implies a^2+b^2+c^2 = 2^2 - 2(3) = -2$.<br/>Circulant determinant: $$\\Delta = -(2)(-2 - 3) = 10$$ Cofactor determinant: $$\\Delta_c = \\Delta^2 = 10^2 = 100.$$"
+    },
+    {
+      "id": 21,
+      "subtopicId": 5,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q44",
+      "examTag": "Doubt Clearer • Constant Term via x = 0",
+      "question": "If $\\begin{vmatrix} x+1 & 2 & 3 \\\\ 1 & x+2 & 3 \\\\ 1 & 2 & x+3 \\end{vmatrix} = ax^3 + bx^2 + cx + d$ is an identity in $x$, find the value of $d$.",
+      "options": [
+        "$0$",
+        "$6$",
+        "$1$",
+        "$-6$"
+      ],
+      "correct": 0,
+      "hint": "To extract the constant term $d$ of any polynomial identity, plug in $x = 0$!",
+      "solution": "Putting $x = 0$ on both sides: $$d = \\begin{vmatrix} 1 & 2 & 3 \\\\ 1 & 2 & 3 \\\\ 1 & 2 & 3 \\end{vmatrix} = 0$$ since all rows are identical."
+    },
+    {
+      "id": 22,
+      "subtopicId": 5,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q44",
+      "examTag": "Doubt Clearer • Finding px + q Without Expanding",
+      "question": "Suppose a determinant identity satisfies $\\Delta(x) = px + q$ for all $x \\in \\mathbb{R}$. If $\\Delta(0) = 5$ and $\\Delta(1) = 17$, then $(p, q)$ equals:",
+      "options": [
+        "$(17, 5)$",
+        "$(12, 5)$",
+        "$(5, 12)$",
+        "$(22, 5)$"
+      ],
+      "correct": 1,
+      "hint": "$\\Delta(0) = q$ and $\\Delta(1) = p + q$.",
+      "solution": "From $\\Delta(0) = q = 5$ and $\\Delta(1) = p + q = 17$, we get $p = 17 - 5 = 12$. Thus $(p, q) = (12, 5)$."
+    },
+    {
+      "id": 23,
+      "subtopicId": 5,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q44",
+      "examTag": "Symmetric Expansion Identity",
+      "question": "The difference $\\begin{vmatrix} 1 & x & y \\\\ x & 1 & z \\\\ y & z & 1 \\end{vmatrix} - \\begin{vmatrix} 0 & x & y \\\\ x & 0 & z \\\\ y & z & 0 \\end{vmatrix}$ simplifies to:",
+      "options": [
+        "$1 - x^2 - y^2 - z^2$",
+        "$1 + x^2 + y^2 + z^2$",
+        "$1 - x^2 - y^2 - z^2 + 2xyz$",
+        "$2xyz$"
+      ],
+      "correct": 0,
+      "hint": "Expand both determinants along $R_1$ — watch the $+2xyz$ term cancel out cleanly!",
+      "solution": "First determinant $= 1(1-z^2) - x(x-yz) + y(xz-y) = 1 - x^2 - y^2 - z^2 + 2xyz$.<br/>Second determinant $= 0 - x(-yz) + y(xz) = 2xyz$.<br/>Subtracting them cancels $2xyz$, leaving <strong>$1 - x^2 - y^2 - z^2$</strong>."
+    },
+    {
+      "id": 24,
+      "subtopicId": 5,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q44",
+      "examTag": "JEE Mains 2026 Twist • Trig Identity",
+      "question": "If $\\begin{vmatrix} 1 & \\sin\\alpha & \\sin\\beta \\\\ \\sin\\alpha & 1 & \\sin\\gamma \\\\ \\sin\\beta & \\sin\\gamma & 1 \\end{vmatrix} = \\begin{vmatrix} 0 & \\sin\\alpha & \\sin\\beta \\\\ \\sin\\alpha & 0 & \\sin\\gamma \\\\ \\sin\\beta & \\sin\\gamma & 0 \\end{vmatrix}$, then $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma$ is equal to:",
+      "options": [
+        "$1$",
+        "$2$",
+        "$\\dfrac{3}{2}$",
+        "$0$"
+      ],
+      "correct": 1,
+      "hint": "From Q23, equality gives $\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma = 1$. Now convert to $\\cos^2$!",
+      "solution": "Using Q23 with $x=\\sin\\alpha, y=\\sin\\beta, z=\\sin\\gamma$: $$\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma = 1$$ Therefore: $$\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = (1-\\sin^2\\alpha) + (1-\\sin^2\\beta) + (1-\\sin^2\\gamma) = 3 - 1 = 2.$$"
+    },
+    {
+      "id": 25,
+      "subtopicId": 5,
+      "kind": "exam",
+      "difficulty": "HARD",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q44",
+      "examTag": "Zero-Algebra Plug-In Method",
+      "question": "If $\\begin{vmatrix} x+1 & x+2 & x+4 \\\\ x+3 & x+5 & x+8 \\\\ x+7 & x+10 & x+15 \\end{vmatrix} = px + q$ is an identity in $x$, then $(p, q)$ is:",
+      "options": [
+        "$(1, -3)$",
+        "$(-1, 3)$",
+        "$(2, -3)$",
+        "$(1, -2)$"
+      ],
+      "correct": 0,
+      "hint": "Don't expand with $x$! Plug $x = 0$ for $q$, and plug $x = 1$ for $p + q$.",
+      "solution": "Put $x = 0$: $$q = \\begin{vmatrix} 1 & 2 & 4 \\\\ 3 & 5 & 8 \\\\ 7 & 10 & 15 \\end{vmatrix} = 1(75-80) - 2(45-56) + 4(30-35) = -5 + 22 - 20 = -3.$$ Put $x = 1$: $$p + q = \\begin{vmatrix} 2 & 3 & 5 \\\\ 4 & 6 & 9 \\\\ 8 & 11 & 16 \\end{vmatrix} \\xrightarrow{\\substack{R_2 \\to R_2-2R_1 \\\\ R_3 \\to R_3-4R_1}} \\begin{vmatrix} 2 & 3 & 5 \\\\ 0 & 0 & -1 \\\\ 0 & -1 & -4 \\end{vmatrix} = -2.$$ Hence $p = (-2) - (-3) = 1$, giving $(p, q) = (1, -3)$."
+    },
+    {
+      "id": 26,
+      "subtopicId": 6,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 1/2 • FIX Q45",
+      "examTag": "Doubt Clearer • Numeric Factorial Det",
+      "question": "Evaluate the determinant $\\begin{vmatrix} 1! & 2! & 3! \\\\ 2! & 3! & 4! \\\\ 3! & 4! & 5! \\end{vmatrix}$ using the row-factoring trick.",
+      "options": [
+        "$12$",
+        "$24$",
+        "$36$",
+        "$48$"
+      ],
+      "correct": 1,
+      "hint": "Take $1!$ from $R_1$, $2!$ from $R_2$, and $3!$ from $R_3$. The leftover determinant simplifies to $2$!",
+      "solution": "$$\\Delta = 1!\\cdot 2!\\cdot 3!\\begin{vmatrix} 1 & 2 & 6 \\\\ 1 & 3 & 12 \\\\ 1 & 4 & 20 \\end{vmatrix} \\xrightarrow{\\substack{R_1 \\to R_1-R_2 \\\\ R_2 \\to R_2-R_3}} 12\\begin{vmatrix} 0 & -1 & -6 \\\\ 0 & -1 & -8 \\\\ 1 & 4 & 20 \\end{vmatrix} = 12(8 - 6) = 24.$$"
+    },
+    {
+      "id": 27,
+      "subtopicId": 6,
+      "kind": "basic",
+      "difficulty": "EASY",
+      "sourceTag": "BASIC 2/2 • FIX Q46",
+      "examTag": "Doubt Clearer • Row-Swap Symmetry Principle",
+      "question": "If every entry of a $3\\times 3$ determinant $\\Delta$ is chosen from ANY non-empty set $S \\subset \\mathbb{R}$, which relationship between $\\Delta_{\\max}$ and $\\Delta_{\\min}$ ALWAYS holds?",
+      "options": [
+        "$\\Delta_{\\min} = -\\Delta_{\\max}$ and $\\Delta_{\\max} \\ge 0$",
+        "$\\Delta_{\\min} = 0$ always",
+        "$\\Delta_{\\max}$ can be negative if all elements of $S$ are negative",
+        "$\\Delta_{\\max} + \\Delta_{\\min} = 1$"
+      ],
+      "correct": 0,
+      "hint": "If a matrix has determinant $v$, what determinant do you get by swapping $R_1$ and $R_2$?",
+      "solution": "Swapping any two rows keeps all entries inside the exact same set $S$ while flipping $\\Delta \\to -\\Delta$. Thus for every achievable value $v$, $-v$ is also achievable! Hence $\\Delta_{\\min} = -\\Delta_{\\max}$ and $\\Delta_{\\max} \\ge 0$ ALWAYS (even if $S = \\{-1, 0\\}$)."
+    },
+    {
+      "id": 28,
+      "subtopicId": 6,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 1/3 • FIX Q45",
+      "examTag": "General Factorial Formula (Memorize!)",
+      "question": "For any non-negative integer $n$, the determinant $\\begin{vmatrix} n! & (n+1)! & (n+2)! \\\\ (n+1)! & (n+2)! & (n+3)! \\\\ (n+2)! & (n+3)! & (n+4)! \\end{vmatrix}$ is equal to:",
+      "options": [
+        "$n!(n+1)!(n+2)!$",
+        "$2\\, n!(n+1)!(n+2)!$",
+        "$6\\, n!(n+1)!(n+2)!$",
+        "$(n+2)!^3$"
+      ],
+      "correct": 1,
+      "hint": "Factor $n!, (n+1)!, (n+2)!$ from $R_1, R_2, R_3$ and apply $R_1 \\to R_1 - R_2$, $R_2 \\to R_2 - R_3$.",
+      "solution": "Pulling $n!, (n+1)!, (n+2)!$ out of $R_1, R_2, R_3$: $$n!(n+1)!(n+2)!\\begin{vmatrix} 1 & n+1 & (n+2)(n+1) \\\\ 1 & n+2 & (n+3)(n+2) \\\\ 1 & n+3 & (n+4)(n+3) \\end{vmatrix}$$ Subtracting consecutive rows yields $\\begin{vmatrix} 0 & -1 & -2(n+2) \\\\ 0 & -1 & -2(n+3) \\\\ 1 & n+3 & (n+4)(n+3) \\end{vmatrix} = 2$. Hence $\\Delta = 2\\, n!(n+1)!(n+2)!$."
+    },
+    {
+      "id": 29,
+      "subtopicId": 6,
+      "kind": "exam",
+      "difficulty": "MEDIUM",
+      "sourceTag": "JEE DRILL 2/3 • FIX Q45",
+      "examTag": "Prime Power Counting (JEE Mains 2022 Twin)",
+      "question": "For $\\Delta = \\begin{vmatrix} 5! & 6! & 7! \\\\ 6! & 7! & 8! \\\\ 7! & 8! & 9! \\end{vmatrix}$, if $5^\\alpha$ and $7^\\beta$ are the highest powers of $5$ and $7$ dividing $\\Delta$, then $(\\alpha, \\beta)$ is:",
+      "options": [
+        "$(1, 1)$",
+        "$(3, 1)$",
+        "$(3, 2)$",
+        "$(2, 1)$"
+      ],
+      "correct": 1,
+      "hint": "Use Q28: $\\Delta = 2 \\cdot 5! \\cdot 6! \\cdot 7!$. Count how many times prime $5$ and prime $7$ appear.",
+      "solution": "By Q28, $\\Delta = 2 \\cdot 5! \\cdot 6! \\cdot 7!$.<br/>Prime $5$ appears once in $5!$, once in $6!$, and once in $7!$ $\\implies \\alpha = 3$.<br/>Prime $7$ appears only once (in $7!$) $\\implies \\beta = 1$.<br/>Thus $(\\alpha, \\beta) = (3, 1)$."
+    },
+    {
+      "id": 30,
+      "subtopicId": 6,
+      "kind": "exam",
+      "difficulty": "HARD",
+      "sourceTag": "JEE DRILL 3/3 • FIX Q46",
+      "examTag": "Standard 3x3 Bounds Check",
+      "question": "For a $3\\times 3$ determinant $\\Delta$, let $R_1 = \\Delta_{\\max} - \\Delta_{\\min}$ when all entries belong to $\\{-1, 1\\}$, and $R_2 = \\Delta_{\\max} - \\Delta_{\\min}$ when all entries belong to $\\{0, 1\\}$. Then $(R_1, R_2)$ equals:",
+      "options": [
+        "$(8, 4)$",
+        "$(4, 2)$",
+        "$(12, 4)$",
+        "$(8, 2)$"
+      ],
+      "correct": 0,
+      "hint": "Recall the standard $3\\times 3$ maxima: $\\{-1,1\\} \\implies \\Delta_{\\max}=4$, $\\{0,1\\} \\implies \\Delta_{\\max}=2$, and $\\Delta_{\\min} = -\\Delta_{\\max}$.",
+      "solution": "For $\\{-1, 1\\}$: $\\Delta_{\\max} = 4, \\Delta_{\\min} = -4 \\implies R_1 = 4 - (-4) = 8$.<br/>For $\\{0, 1\\}$: $\\Delta_{\\max} = 2, \\Delta_{\\min} = -2 \\implies R_2 = 2 - (-2) = 4$.<br/>Hence $(R_1, R_2) = (8, 4)$."
+    }
+  ]
+}
